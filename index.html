@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>立夏 · 养心清热</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  min-height: 100vh;
+  background: #f8f7f5;
+  font-family: 'Noto Sans SC', 'Hiragino Sans GB', 'PingFang SC', sans-serif;
+  color: #3a3a3a;
+  -webkit-font-smoothing: antialiased;
+}
+
+.header {
+  background: linear-gradient(135deg, #e8e4df 0%, #f0ece7 40%, #f8f7f5 100%);
+  padding: 32px 24px 20px;
+  border-bottom: 1px solid #e5e0da;
+}
+.header-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.header-name { font-size: 36px; font-weight: 300; letter-spacing: 4px; color: #5a7a6a; }
+.header-period { font-size: 13px; color: #9a9590; letter-spacing: 1px; }
+.header-principle { font-size: 14px; color: #8a7e74; letter-spacing: 2px; margin-bottom: 4px; }
+.header-tags { display: flex; gap: 8px; margin-top: 12px; }
+.tag { padding: 3px 10px; background: rgba(200,120,100,0.12); border-radius: 12px; font-size: 12px; color: #b87060; }
+
+.tab-bar {
+  display: flex; gap: 4px; padding: 12px 16px;
+  overflow-x: auto; background: #f8f7f5;
+  position: sticky; top: 0; z-index: 10;
+  border-bottom: 1px solid #eee8e2;
+  -webkit-overflow-scrolling: touch;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+.tab-btn {
+  padding: 6px 16px; border-radius: 20px; border: none;
+  background: transparent; color: #8a7e74;
+  font-size: 13px; font-weight: 400; cursor: pointer;
+  white-space: nowrap; transition: all 0.2s ease;
+  font-family: inherit; -webkit-tap-highlight-color: transparent;
+}
+.tab-btn.active { background: #5a7a6a; color: #fff; font-weight: 500; }
+
+.content { padding: 20px 20px 40px; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+.card { background: #fff; border-radius: 12px; padding: 14px 16px; border: 1px solid #ece7e1; margin-bottom: 10px; }
+.card-label { font-size: 13px; font-weight: 500; color: #6a5d52; margin-bottom: 4px; }
+.card-text { font-size: 12.5px; color: #8a7e74; line-height: 1.6; }
+
+.stitle { margin-bottom: 8px; font-size: 13px; font-weight: 500; color: #5a7a6a; letter-spacing: 1px; }
+
+.food-item {
+  background: #fff; border-radius: 10px; padding: 12px 14px;
+  border: 1px solid #ece7e1; display: flex; align-items: center;
+  gap: 12px; margin-bottom: 8px;
+}
+.food-name { font-size: 15px; font-weight: 500; color: #5a5550; min-width: 48px; }
+.food-effect { font-size: 11.5px; color: #5a7a6a; background: rgba(90,122,106,0.08); padding: 2px 8px; border-radius: 8px; white-space: nowrap; }
+.food-usage { font-size: 11.5px; color: #9a9590; margin-left: auto; }
+
+.fruit-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.fruit-card { background: #fff; border-radius: 10px; padding: 10px 14px; border: 1px solid #ece7e1; flex: 1 1 45%; }
+.fruit-name { font-size: 14px; font-weight: 500; color: #5a5550; }
+.fruit-note { font-size: 11.5px; color: #9a9590; margin-top: 2px; }
+
+.avoid-box { background: rgba(200,112,96,0.05); border-radius: 12px; padding: 14px 16px; border: 1px solid rgba(200,112,96,0.12); }
+.avoid-item { font-size: 13px; color: #8a6a60; line-height: 1.8; padding-left: 12px; position: relative; }
+.avoid-item::before { content: '×'; position: absolute; left: 0; }
+
+.tea-card { background: #fff; border-radius: 14px; padding: 18px; border: 1px solid #ece7e1; margin-bottom: 12px; }
+.tea-name { font-size: 16px; font-weight: 500; color: #5a5550; margin-bottom: 10px; }
+.tea-row { font-size: 12.5px; color: #8a7e74; line-height: 1.8; }
+.tea-lbl { color: #5a7a6a; font-weight: 500; }
+.tea-eff { margin-top: 6px; padding: 4px 10px; background: rgba(90,122,106,0.06); border-radius: 8px; display: inline-block; font-size: 12px; color: #5a7a6a; }
+
+.rcp-card { background: #fff; border-radius: 14px; padding: 18px; border: 1px solid #ece7e1; margin-bottom: 12px; }
+.rcp-name { font-size: 16px; font-weight: 500; color: #5a5550; margin-bottom: 10px; }
+.rcp-row { margin-bottom: 6px; font-size: 12.5px; line-height: 1.8; }
+.rcp-lbl { color: #5a7a6a; font-weight: 500; }
+.rcp-txt { color: #8a7e74; }
+.rcp-tip { margin-top: 8px; padding: 6px 12px; background: rgba(90,122,106,0.06); border-radius: 8px; font-size: 12px; color: #5a7a6a; }
+
+.life-card { background: #fff; border-radius: 12px; padding: 16px; border: 1px solid #ece7e1; margin-bottom: 12px; }
+.life-title { font-size: 14px; font-weight: 500; color: #5a5550; margin-bottom: 6px; }
+.life-text { font-size: 13px; color: #8a7e74; line-height: 1.7; }
+
+.shop-card { background: #fff; border-radius: 12px; padding: 14px 16px; border: 1px solid #ece7e1; margin-bottom: 10px; }
+.shop-label { font-size: 12px; font-weight: 500; color: #5a7a6a; margin-bottom: 6px; letter-spacing: 1px; }
+.shop-items { font-size: 13px; color: #5a5550; line-height: 1.7; }
+
+.footer { text-align: center; padding: 20px; font-size: 11px; color: #c5bfb8; letter-spacing: 2px; }
+.desc { font-size: 14px; line-height: 1.8; color: #5a5550; margin-bottom: 24px; }
+.hint { font-size: 12.5px; color: #9a9590; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-row">
+    <span class="header-name">立夏</span>
+    <span class="header-period">5月5日 — 5月20日</span>
+  </div>
+  <div class="header-principle">养心清热 · 祛湿健脾</div>
+  <div class="header-tags">
+    <span class="tag">五行 · 火</span>
+    <span class="tag">脏腑 · 心</span>
+  </div>
+</div>
+
+<div class="tab-bar" id="tabs"></div>
+<div class="content" id="content"></div>
+<div class="footer">节气 · 顺时而食</div>
+
+<script>
+var T=["概览","饮食","茶方","食谱","作息","采购"], cur=0;
+var tb=document.getElementById('tabs'), ct=document.getElementById('content');
+
+T.forEach(function(t,i){
+  var b=document.createElement('button');
+  b.className='tab-btn'+(i===0?' active':'');
+  b.textContent=t;
+  b.onclick=function(){sw(i)};
+  tb.appendChild(b);
+});
+
+function sw(i){
+  cur=i;
+  var bs=tb.querySelectorAll('.tab-btn');
+  for(var j=0;j<bs.length;j++) bs[j].className='tab-btn'+(j===i?' active':'');
+  render();
+}
+
+function render(){
+  var h='';
+  if(cur===0) h=p0();
+  if(cur===1) h=p1();
+  if(cur===2) h=p2();
+  if(cur===3) h=p3();
+  if(cur===4) h=p4();
+  if(cur===5) h=p5();
+  ct.innerHTML=h;
+}
+
+function p0(){
+  return '<p class="desc">夏气与心气相通。立夏后阳气渐盛，新陈代谢加快，心脏负荷增大。此时节养生以养心为核心，兼顾清热祛湿。饮食宜清淡，增酸减苦，应季蔬果为主。</p>'+
+  '<div class="stitle">节气要点</div>'+
+  '<div class="card"><div class="card-label">养心为先</div><div class="card-text">夏季属火，火气通心。多食红色食物（红豆、樱桃、番茄），午间 11:00-13:00 心经当令，宜午睡 20-30 分钟。</div></div>'+
+  '<div class="card"><div class="card-label">增酸生津</div><div class="card-text">天热出汗多，酸味食物敛汗止泻、生津解渴。杨梅、樱桃、柠檬、山楂、乌梅为当季首选。</div></div>'+
+  '<div class="card"><div class="card-label">祛湿健脾</div><div class="card-text">湿热交蒸，脾胃运化减弱。炒薏米煮水、赤小豆汤、冬瓜汤可健脾利湿，避免冰镇冷饮伤脾阳。</div></div>'+
+  '<div class="card"><div class="card-label">汗为心之液</div><div class="card-text">运动微汗即止，忌大汗淋漓。每日饮水 ≥ 2000ml，白开水、淡盐水、养生茶交替补充。</div></div>';
+}
+
+function p1(){
+  var foods=[
+    {n:"莲子",e:"养心安神",u:"煮粥 / 炖汤"},{n:"百合",e:"养心清肺润燥",u:"银耳百合汤"},
+    {n:"薏米",e:"健脾祛湿",u:"炒熟煮水/煮粥"},{n:"冬瓜",e:"清热利水消肿",u:"冬瓜排骨汤"},
+    {n:"苦瓜",e:"清心火解暑",u:"凉拌（适量）"},{n:"红豆",e:"补心血利湿",u:"红豆粥"},
+    {n:"赤小豆",e:"利湿消肿",u:"赤小豆汤"},{n:"丝瓜",e:"清热凉血通络",u:"丝瓜蛋汤"},
+    {n:"番茄",e:"生津止渴",u:"炒蛋 / 凉拌"},{n:"黄瓜",e:"清热解渴利水",u:"凉拌 / 生食"},
+    {n:"鸡肉",e:"温中益气补虚",u:"清蒸 / 白切"},{n:"鸡蛋",e:"补气安神",u:"水煮 / 蒸蛋"},
+    {n:"豆腐",e:"补蛋白清热",u:"清蒸 / 凉拌"},{n:"鸭肉",e:"滋阴清热",u:"冬瓜鸭汤"},
+  ];
+  var fruits=[{n:"杨梅",t:"生津消食，当季首选"},{n:"樱桃",t:"补铁养心"},{n:"柠檬",t:"泡水助消化，增酸生津"},{n:"山楂",t:"消食化积，泡水饮"}];
+  var avoids=["辛辣刺激（辣椒、豆瓣酱）","冰镇冷饮（伤脾阳）","油腻煎炸","大鱼大肉（宜清补）","暴饮暴食（晚餐尤忌过饱）"];
+
+  var h='<div class="stitle">宜食</div>';
+  foods.forEach(function(f){
+    h+='<div class="food-item"><span class="food-name">'+f.n+'</span><span class="food-effect">'+f.e+'</span><span class="food-usage">'+f.u+'</span></div>';
+  });
+  h+='<div style="height:24px"></div><div class="stitle" style="color:#b87060">增酸水果（生津敛汗）</div><div class="fruit-grid">';
+  fruits.forEach(function(f){ h+='<div class="fruit-card"><div class="fruit-name">'+f.n+'</div><div class="fruit-note">'+f.t+'</div></div>'; });
+  h+='</div><div class="stitle" style="color:#c47060">忌口</div><div class="avoid-box">';
+  avoids.forEach(function(a){ h+='<div class="avoid-item">'+a+'</div>'; });
+  h+='</div>';
+  return h;
+}
+
+function p2(){
+  var teas=[
+    {n:"清心安神茶",i:"莲子心 2g + 麦冬 5g + 淡竹叶 3g",m:"沸水冲泡，焖 5 分钟",t:"午后饮用",e:"清心除烦、养阴生津"},
+    {n:"祛湿清透饮",i:"薄荷 2g + 陈皮 2g + 白茅根 2g + 甘草 1g",m:"温水冲洗后沸水冲泡",t:"上午饮用",e:"祛三焦湿热、健脾化湿"},
+    {n:"酸梅生津饮",i:"乌梅 3颗 + 山楂 5g + 陈皮 3g + 冰糖少许",m:"小火煮 20 分钟，晾凉",t:"全天皆可",e:"敛汗生津、开胃消食"},
+  ];
+  var h='';
+  teas.forEach(function(t){
+    h+='<div class="tea-card"><div class="tea-name">'+t.n+'</div>'+
+    '<div class="tea-row"><span class="tea-lbl">材料</span>　'+t.i+'</div>'+
+    '<div class="tea-row"><span class="tea-lbl">泡法</span>　'+t.m+'</div>'+
+    '<div class="tea-row"><span class="tea-lbl">时段</span>　'+t.t+'</div>'+
+    '<div class="tea-eff">'+t.e+'</div></div>';
+  });
+  return h;
+}
+
+function p3(){
+  var R=[
+    {n:"莲子百合蛋花汤",i:"莲子 30g（去芯）、鲜百合 1个、鸡蛋 2个、冰糖适量",s:"莲子泡发去芯 → 加水煮 20 分钟至软 → 加百合煮 5 分钟 → 打入鸡蛋搅散 → 冰糖调味",t:"养心安神、立夏甜品首选"},
+    {n:"冬瓜薏米鸡汤",i:"鸡腿 2个、冬瓜 300g、薏米 30g（炒）、姜 3片",s:"薏米炒至微黄泡水 → 鸡腿焯水 → 所有材料入锅加水 → 大火煮开转小火炖 40 分钟 → 加盐调味",t:"清热利湿、夏季家常靓汤"},
+    {n:"凉拌苦瓜苦菊",i:"苦瓜半根、苦菊 100g、蒜末少许、枸杞",s:"苦瓜去瓤切薄片盐腌 10 分钟挤水 → 苦菊撕小段混合 → 生抽 1 勺 + 香醋半勺 + 麻油半勺拌匀",t:"清心降火、5 分钟快手凉菜"},
+    {n:"红豆薏米粥",i:"红豆 50g、薏米 30g（炒）、小米 30g、冰糖",s:"红豆浸泡 4 小时 → 薏米炒至微焦 → 加水大火煮开 → 加小米转中火 30 分钟 → 红豆开花即可",t:"祛湿健脾、每周 2-3 次"},
+    {n:"丝瓜蛋花汤",i:"丝瓜 1根、鸡蛋 2个、姜丝、枸杞",s:"丝瓜去皮切块 → 少油爆香姜丝 → 加水煮开放丝瓜 → 煮 3 分钟至透明 → 淋蛋液撒枸杞加盐",t:"清热通络、10 分钟速成"},
+  ];
+  var h='';
+  R.forEach(function(r){
+    h+='<div class="rcp-card"><div class="rcp-name">'+r.n+'</div>'+
+    '<div class="rcp-row"><span class="rcp-lbl">材料</span>　<span class="rcp-txt">'+r.i+'</span></div>'+
+    '<div class="rcp-row"><span class="rcp-lbl">做法</span>　<span class="rcp-txt">'+r.s+'</span></div>'+
+    '<div class="rcp-tip">'+r.t+'</div></div>';
+  });
+  return h;
+}
+
+function p4(){
+  var L=[
+    {c:"🌙",t:"作息",x:"23:00 前入睡，5:30-6:30 起床。午间 11:00-13:00 心经时段午睡 20-30 分钟。"},
+    {c:"💧",t:"饮水",x:"每日 ≥ 2000ml。白开水、淡盐水、蜂蜜水、养生茶交替，少量多次。"},
+    {c:"🚶",t:"运动",x:"清晨或傍晚散步、太极。微汗即止，不可大汗淋漓（汗为心之液）。"},
+    {c:"🎨",t:"静心",x:"画画、听音乐、静坐 10 分钟。夏季心火易旺，避免情绪剧烈波动。"},
+    {c:"☀️",t:"防晒",x:"立夏紫外线增强，外出注意防晒。避免正午 11:00-14:00 暴晒。"},
+  ];
+  var h='';
+  L.forEach(function(l){ h+='<div class="life-card"><div class="life-title">'+l.c+'　'+l.t+'</div><div class="life-text">'+l.x+'</div></div>'; });
+  return h;
+}
+
+function p5(){
+  var S=[
+    {c:"干货 / 药材",i:"莲子（去芯）、百合干、薏米、红豆、赤小豆、淡竹叶、麦冬、陈皮、甘草、乌梅、山楂干、白茅根、枸杞"},
+    {c:"新鲜蔬菜",i:"冬瓜、苦瓜、丝瓜、黄瓜、番茄、苦菊、菠菜"},
+    {c:"当季水果",i:"杨梅、樱桃、柠檬、枇杷"},
+    {c:"蛋白质",i:"鸡腿/鸡胸、鸡蛋、嫩豆腐、瘦猪肉、鸭腿"},
+    {c:"常备",i:"冰糖、生姜、蜂蜜、芝麻油、香醋"},
+  ];
+  var h='<p class="hint">立夏采购清单</p>';
+  S.forEach(function(s){ h+='<div class="shop-card"><div class="shop-label">'+s.c+'</div><div class="shop-items">'+s.i+'</div></div>'; });
+  return h;
+}
+
+render();
+</script>
+</body>
+</html>
